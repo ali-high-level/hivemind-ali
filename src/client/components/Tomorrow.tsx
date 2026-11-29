@@ -86,7 +86,8 @@ export const Tomorrow = ({ state }: { state: StateResponse }) => {
         <p className="hv-tom-empty">No suggestions yet. Be the first!</p>
       )}
 
-      <ul className="hv-tom-list">
+      {items.length > 0 && (
+        <ul className="hv-tom-list">
         {items.map((s) => (
           <li className="hv-tom-item" key={s.id}>
             <div className="hv-tom-text">
@@ -106,6 +107,7 @@ export const Tomorrow = ({ state }: { state: StateResponse }) => {
           </li>
         ))}
       </ul>
+      )}
 
       {open && (
         <form className="hv-tom-form" onSubmit={onSubmit}>
