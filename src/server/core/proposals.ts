@@ -53,13 +53,9 @@ export const findProposal = async (previousPostId: string): Promise<Spectrum | n
 };
 
 export const HOWTO_COMMENT = [
-  "**Write tomorrow's question!**",
+  "**What's your take on today's spectrum?**",
   '',
-  "Open the game and tap Suggest yours on the result screen. Or reply here with ONE line like this:",
+  'Tell us where you landed and why. Did the hive surprise you?',
   '',
-  '`Question: Left side vs Right side`',
-  '',
-  'Example: `Morning showers: Ice cold vs Scalding hot`',
-  '',
-  'The top-voted valid reply becomes the next Hivemind, with your username credited.',
+  "Tomorrow's question is yours: open the game, tap **Suggest yours** on the result screen, or vote for a suggestion you like. The top-voted one becomes the next Hivemind.",
 ].join('\n');
