@@ -1,5 +1,6 @@
 import { reddit } from '@devvit/web/server';
 import type { Spectrum } from '../../shared/api';
+import { markPostedToday } from './daystamp';
 import { bindSpectrum, postIdByNumber, reserveSpectrum } from './hive';
 import { HOWTO_COMMENT, findProposal } from './proposals';
 import { topSuggestion } from './suggestions';
@@ -25,6 +26,7 @@ export const createPost = async () => {
     title: `Hivemind #${number}: ${spectrum.title}`,
   });
   await bindSpectrum(post.id, index, number, chosen ?? undefined);
+  await markPostedToday();
 
   try {
     await reddit.submitComment({ id: post.id, text: HOWTO_COMMENT });
