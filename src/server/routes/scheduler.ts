@@ -18,3 +18,8 @@ scheduler.post('/ping', async (c) => {
   console.log(`scheduler ping ${new Date().toISOString()}`);
   return c.json({ status: 'ok' }, 200);
 });
+
+scheduler.post('/ping', async (c) => {
+  console.log(`scheduler ping ${new Date().toISOString()}`);
+  return c.json({ status: 'ok' }, 200);
+});
