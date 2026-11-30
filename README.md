@@ -1,40 +1,46 @@
 # Hivemind
 
-A daily crowd-reading game for Reddit, built on Devvit Web for the Reddit Game of the Day Hackathon.
+A daily crowd-reading game for Reddit, built with Devvit Web for Reddit's Game of the Day Hackathon. Built from scratch during the hackathon period (started Nov 26, 2026).
 
-## How to play
+- Play it: https://www.reddit.com/r/hivemind_ali_dev/ (open the newest post and tap "Place your take")
+- Code: https://github.com/ali-high-level/hivemind-ali
 
-Every day a new spectrum appears, for example "Pineapple on pizza: Crime against food <-> Culinary genius".
+## How to play (30 seconds)
 
-1. Your take: place the slider where you stand.
-2. Read the crowd: guess where the average of every other player will land.
-3. Reveal: see the live distribution of the whole community and your crowd-reading score.
+Every day there is a new question with two opposite answers, for example "Tea or coffee?" with Tea on the left and Coffee on the right.
 
-The closer your guess is to the real crowd average, the higher your score: score = max(0, 100 - 2 x |guess - average|). Playing on consecutive days builds a streak.
+1. Your take: slide to where you stand.
+2. Read the crowd: guess where everyone else will land on average.
+3. Reveal: see the live distribution of the whole community, your crowd-reading score and your day streak.
 
-## Made by the community
+The closer your guess is to the real crowd average, the higher your score: score = max(0, 100 - 2 x |your guess - crowd average|). Each score comes with a tier name (Mind reader, In sync, Close call, Off the mark, Different wavelength). First-time players get a short "How it works" screen.
 
-Every daily post includes a comment from the app explaining the format. Anyone can reply with one line:
+## The daily loop
 
-    Question: Left side vs Right side   (the older "Title | Left | Right" format also works)
+- A new post is created automatically every day. A scheduled job runs every 30 minutes and creates the day's post only if it does not exist yet, so a missed run heals itself.
+- The result screen shows Yesterday's hive, your last 7 scores and your streak.
+- Every post carries a comment from the app that starts a discussion about the question.
 
-When the next daily post is created, the app reads the previous post's comments, takes the top-voted valid reply, and uses it as the next spectrum with the author's username credited. If nobody suggests one, a built-in spectrum is used, so the game never runs out of content.
+## Written by the community
 
-Each result screen also shows "Yesterday's hive": the previous spectrum and where the community landed.
+Tomorrow's question is chosen by the players:
+
+1. After playing, players vote for suggestions or send their own from the result screen. A suggestion is one box, like "Tea or coffee". One suggestion per player per post, one vote per player per suggestion.
+2. When the next daily post is created, the top-voted suggestion becomes the question and its author is credited ("Spectrum by u/name").
+3. If nobody suggested anything, the app falls back to the top-voted valid Reddit comment in the format "Question: Left vs Right", and then to a built-in list of spectra, so the game never runs out of content.
+
+## Reddit features used
+
+Interactive posts (an inline card plus an expanded game), the Reddit API (custom posts, comments, current user), Redis storage, scheduled jobs, and community voting and discussion in comments.
 
 ## Tech
 
-- Devvit Web (React 19, Tailwind, Vite client)
-- Hono server routes, Redis for guesses, buckets, streaks and post numbering
-- A Devvit scheduler task creates a new daily post at 00:00 UTC
-- Player input is validated on the server (0-100 integers, one guess per user per post, link and length checks on suggested spectra)
+- Devvit Web with React 19, Tailwind and Vite on the client
+- Hono server routes with Redis for guesses, buckets, streaks, history and suggestions
+- All input is validated on the server (0-100 integers, one guess per user per post, length and link checks on suggestions)
 
 ## Development
 
     npm install
     npm run dev      # playtest in the dev subreddit
     npm run deploy   # type-check, lint, upload
-
-## Suggest and vote inside the game
-
-The result screen has a "Tomorrow's question" card. Players can vote for suggestions or send their own with three simple boxes (question, left side, right side). The top-voted suggestion becomes the next daily spectrum. If nobody suggests one, the app falls back to the top-voted valid Reddit comment, then to a built-in spectrum.
