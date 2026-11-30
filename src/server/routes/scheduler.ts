@@ -13,3 +13,8 @@ scheduler.post('/daily-post', async (c) => {
     return c.json({ status: 'error', message: String(error) }, 500);
   }
 });
+
+scheduler.post('/ping', async (c) => {
+  console.log(`scheduler ping ${new Date().toISOString()}`);
+  return c.json({ status: 'ok' }, 200);
+});
